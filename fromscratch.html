@@ -59,7 +59,7 @@
             <div class="dashboard-frame">
                 <div class="tableauPlaceholder" id="viz1796875040120">
                     <noscript>
-                        <a href="#"><img alt="Snowboarding hospitalization dashboard" src="https://public.tableau.com/static/images/Sn/SnowBoardingHospitalizations/Dashboard1/1_rss.png"></a>
+                        <img alt="Snowboarding hospitalization dashboard" src="https://public.tableau.com/static/images/Sn/SnowBoardingHospitalizations/Dashboard1/1_rss.png">
                     </noscript>
                     <object class="tableauViz" style="display:none;">
                         <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
@@ -93,8 +93,13 @@
     <script>
         const tableauContainer = document.getElementById('viz1796875040120');
         const tableauViz = tableauContainer.getElementsByTagName('object')[0];
-        tableauViz.style.width = '1000px';
-        tableauViz.style.height = '827px';
+        function resizeTableauViz() {
+            const width = Math.min(1000, tableauContainer.clientWidth);
+            tableauViz.style.width = `${width}px`;
+            tableauViz.style.height = `${Math.round(width * 0.827)}px`;
+        }
+        resizeTableauViz();
+        window.addEventListener('resize', resizeTableauViz);
         const tableauScript = document.createElement('script');
         tableauScript.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
         tableauViz.parentNode.insertBefore(tableauScript, tableauViz);
