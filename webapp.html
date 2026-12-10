@@ -259,6 +259,9 @@
           status.textContent = "It's a draw! Let's play another game.";
         }
         render();
+        if (matchOver) {
+          document.getElementById("reset").textContent = "Play again";
+        }
         if (roundOver && !matchOver) {
           const next = document.createElement("button");
           next.type = "button";
@@ -313,6 +316,7 @@
         round = 1;
         roundOver = false;
         matchOver = false;
+        document.getElementById("reset").textContent = "New match";
         document.getElementById("next-game")?.replaceWith(document.getElementById("reset"));
         squares.forEach(square => square.classList.remove("winner"));
         status.textContent = "Your turn — choose a square for BYU (Y).";
