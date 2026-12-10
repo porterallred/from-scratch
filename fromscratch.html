@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eaf3f5">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Snowboarding | Porter Allred</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <h1>Snowboarding</h1>
+            <nav class="page-links" aria-label="Related pages">
+                <a href="index.html">Resume</a>
+                <a href="webapp.html">Tic Tac Toe</a>
+            </nav>
+            <a class="video-jump-link" href="#video-section">Jump to video ↓</a>
+        </header>
+
+        <section class="resorts-layout" aria-label="Favorite snowboard resorts">
+            <article class="resort-card">
+                <p class="section-kicker">The mountain list</p>
+                <h2>My Favorite Resorts</h2>
+                <h3>With comments</h3>
+                <ol class="resort-list">
+                    <li>
+                        <span class="resort-name">Sundance</span>
+                        <ul class="comments">
+                            <li>Convenience factor — fifteen minutes after leaving home you can be on a lift</li>
+                            <li>Small but comfortable</li>
+                            <li>Locals only</li>
+                        </ul>
+                    </li>
+                    <li><span class="resort-name">Brighton</span></li>
+                    <li><span class="resort-name">Park City</span></li>
+                    <li><span class="resort-name">Brian Head</span></li>
+                    <li>
+                        <span class="resort-name">Wisp</span>
+                        <ul class="comments">
+                            <li>East Coast ice, not snow</li>
+                            <li>Small</li>
+                        </ul>
+                    </li>
+                </ol>
+            </article>
+
+            <figure class="photo-card">
+                <img src="assets/img/snowboarding.heic" alt="Snowboarding on a snowy mountain">
+            </figure>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="dashboard-title">
+            <div class="dashboard-heading">
+                <p class="section-kicker">The numbers behind the sport</p>
+                <h2 id="dashboard-title">Snowboarding Hospitalizations</h2>
+            </div>
+            <div class="dashboard-frame">
+                <div class="tableauPlaceholder" id="viz1796875040120">
+                    <noscript>
+                        <a href="#"><img alt="Snowboarding hospitalization dashboard" src="https://public.tableau.com/static/images/Sn/SnowBoardingHospitalizations/Dashboard1/1_rss.png"></a>
+                    </noscript>
+                    <object class="tableauViz" style="display:none;">
+                        <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+                        <param name="embed_code_version" value="3">
+                        <param name="site_root" value="">
+                        <param name="name" value="SnowBoardingHospitalizations/Dashboard1">
+                        <param name="tabs" value="no">
+                        <param name="toolbar" value="yes">
+                        <param name="static_image" value="https://public.tableau.com/static/images/Sn/SnowBoardingHospitalizations/Dashboard1/1.png">
+                        <param name="animate_transition" value="yes">
+                        <param name="display_static_image" value="yes">
+                        <param name="display_spinner" value="yes">
+                        <param name="display_overlay" value="yes">
+                        <param name="display_count" value="yes">
+                        <param name="language" value="en-US">
+                    </object>
+                </div>
+            </div>
+        </section>
+        <section class="video-section" id="video-section" aria-labelledby="video-title">
+            <div class="video-heading">
+                <p class="section-kicker">Watch</p>
+                <h2 id="video-title">Snowboarding Video</h2>
+            </div>
+            <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/Ewf5nFWbPxA?start=1208" title="Snowboarding video, starting at 20:08" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </section>
+        
+    </main>
+    <script>
+        const tableauContainer = document.getElementById('viz1796875040120');
+        const tableauViz = tableauContainer.getElementsByTagName('object')[0];
+        tableauViz.style.width = '1000px';
+        tableauViz.style.height = '827px';
+        const tableauScript = document.createElement('script');
+        tableauScript.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        tableauViz.parentNode.insertBefore(tableauScript, tableauViz);
+    </script>
+</body>
+</html>

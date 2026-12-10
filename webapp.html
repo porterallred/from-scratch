@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <title>Tic Tac Toe — Best of Three</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2ec;
+      --ink: #222d27;
+      --muted: #737b73;
+      --blue: #1769aa;
+      --red: #c62828;
+      --line: #dedbd2;
+      --cell: #fffefa;
+      --shadow: 0 24px 70px rgb(43 47 39 / 10%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .game-card {
+      width: min(100%, 490px);
+      padding: clamp(25px, 7vw, 42px);
+      background: #fffefa;
+      border: 1px solid rgb(34 45 39 / 7%);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--blue);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 10vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1;
+      text-align: center;
+    }
+    .subtitle {
+      margin: 12px 0 28px;
+      color: var(--muted);
+      font-size: .95rem;
+      text-align: center;
+    }
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 23px;
+      padding: 15px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #faf9f5;
+    }
+    .score-side { display: grid; gap: 2px; }
+    .score-side:last-child { text-align: right; }
+    .score-label { color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .score { font-family: Georgia, serif; font-size: 1.8rem; line-height: 1.1; }
+    .score-x { color: var(--blue); }
+    .score-o { color: var(--red); }
+    .score-divider { color: #b4b6ae; font-size: .8rem; font-weight: 700; }
+    .status {
+      min-height: 26px;
+      margin: 0 0 16px;
+      font-size: .96rem;
+      font-weight: 650;
+      text-align: center;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      aspect-ratio: 1;
+    }
+    .square {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--cell);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.4rem, 18vw, 5.2rem);
+      line-height: 1;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .square:enabled:hover { transform: translateY(-2px); border-color: #aab7a9; background: #fbfcf8; box-shadow: 0 7px 16px rgb(43 47 39 / 7%); }
+    .square:focus-visible, .reset:focus-visible { outline: 3px solid #8ba590; outline-offset: 3px; }
+    .square:disabled { cursor: default; }
+    .square.mark-x { color: var(--blue); }
+    .square.mark-o { color: var(--red); }
+    .square.winner { border-color: #a9c2a9; background: #edf3eb; }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 21px;
+    }
+    .back-link { color: var(--blue); font-size: .82rem; font-weight: 650; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .round-note { margin: 0; color: var(--muted); font-size: .82rem; }
+    .reset {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .reset:hover { border-color: #aab7a9; background: #f5f7f1; }
+    @media (max-width: 380px) {
+      .game-card { padding: 24px 19px; }
+      .board { gap: 7px; }
+      .square { border-radius: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="game-card" aria-labelledby="title">
+    <p class="eyebrow">A little friendly rivalry</p>
+    <h1 id="title">Tic Tac Toe</h1>
+    <p class="subtitle"><strong style="color: var(--blue)">BYU</strong> vs. <strong style="color: var(--red)">Utah</strong> · First to 2 wins</p>
+
+    <section class="scoreboard" aria-label="Match score">
+      <div class="score-side">
+        <span class="score-label">BYU · Y</span>
+        <span class="score score-x" id="player-score">0</span>
+      </div>
+      <span class="score-divider">—</span>
+      <div class="score-side">
+        <span class="score-label">Utah · U</span>
+        <span class="score score-o" id="computer-score">0</span>
+      </div>
+    </section>
+
+    <p class="status" id="status" aria-live="polite">Your turn — choose a square for BYU (Y).</p>
+    <section class="board" id="board" role="group" aria-label="Tic tac toe board">
+      <button class="square" type="button" data-index="0" aria-label="Top left, empty"></button>
+      <button class="square" type="button" data-index="1" aria-label="Top center, empty"></button>
+      <button class="square" type="button" data-index="2" aria-label="Top right, empty"></button>
+      <button class="square" type="button" data-index="3" aria-label="Middle left, empty"></button>
+      <button class="square" type="button" data-index="4" aria-label="Center, empty"></button>
+      <button class="square" type="button" data-index="5" aria-label="Middle right, empty"></button>
+      <button class="square" type="button" data-index="6" aria-label="Bottom left, empty"></button>
+      <button class="square" type="button" data-index="7" aria-label="Bottom center, empty"></button>
+      <button class="square" type="button" data-index="8" aria-label="Bottom right, empty"></button>
+    </section>
+
+    <div class="footer">
+      <a class="back-link" href="fromscratch.html">← From Scratch</a>
+      <p class="round-note" id="round-note">Game 1</p>
+      <button class="reset" id="reset" type="button">New match</button>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const winningLines = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+      const positions = [
+        "Top left", "Top center", "Top right",
+        "Middle left", "Center", "Middle right",
+        "Bottom left", "Bottom center", "Bottom right"
+      ];
+      const squares = [...document.querySelectorAll(".square")];
+      const status = document.getElementById("status");
+      const roundNote = document.getElementById("round-note");
+      const playerScoreLabel = document.getElementById("player-score");
+      const computerScoreLabel = document.getElementById("computer-score");
+      const PLAYER = "Y";
+      const COMPUTER = "U";
+      let board = Array(9).fill("");
+      let playerScore = 0;
+      let computerScore = 0;
+      let round = 1;
+      let roundOver = false;
+      let matchOver = false;
+
+      function findWinner(state) {
+        for (const line of winningLines) {
+          const [a, b, c] = line;
+          if (state[a] && state[a] === state[b] && state[a] === state[c]) {
+            return { mark: state[a], line };
+          }
+        }
+        return null;
+      }
+
+      function render() {
+        squares.forEach((square, index) => {
+          const mark = board[index];
+          square.textContent = mark;
+          square.classList.toggle("mark-x", mark === PLAYER);
+          square.classList.toggle("mark-o", mark === COMPUTER);
+          square.disabled = Boolean(mark) || roundOver || matchOver;
+          square.setAttribute("aria-label", `${positions[index]}, ${mark || "empty"}`);
+        });
+        playerScoreLabel.textContent = playerScore;
+        computerScoreLabel.textContent = computerScore;
+        roundNote.textContent = matchOver ? "Match complete" : `Game ${round}`;
+      }
+
+      function finishRound(winner) {
+        roundOver = true;
+        if (winner) {
+          const { mark, line } = winner;
+          line.forEach(index => squares[index].classList.add("winner"));
+          if (mark === PLAYER) {
+            playerScore += 1;
+            if (playerScore === 2) {
+              matchOver = true;
+              status.textContent = "BYU wins the match! Great game.";
+            } else {
+              status.textContent = "BYU wins this game! Ready for the next one?";
+            }
+          } else {
+            computerScore += 1;
+            if (computerScore === 2) {
+              matchOver = true;
+              status.textContent = "Utah wins the match. Play again?";
+            } else {
+              status.textContent = "Utah wins this game. Try the next one!";
+            }
+          }
+        } else {
+          status.textContent = "It's a draw! Let's play another game.";
+        }
+        render();
+        if (roundOver && !matchOver) {
+          const next = document.createElement("button");
+          next.type = "button";
+          next.id = "next-game";
+          next.className = "reset";
+          next.textContent = "Next game";
+          next.addEventListener("click", startNextRound, { once: true });
+          document.getElementById("reset").replaceWith(next);
+        }
+      }
+
+      function computerMove() {
+        const openSquares = board.map((value, index) => value ? -1 : index).filter(index => index !== -1);
+        if (!openSquares.length || roundOver || matchOver) return;
+        const index = openSquares[Math.floor(Math.random() * openSquares.length)];
+        board[index] = COMPUTER;
+        render();
+        const winner = findWinner(board);
+        if (winner || board.every(Boolean)) finishRound(winner);
+        else status.textContent = "Your turn — choose a square for BYU (Y).";
+      }
+
+      function playerMove(event) {
+        const index = Number(event.currentTarget.dataset.index);
+        if (board[index] || roundOver || matchOver) return;
+        board[index] = PLAYER;
+        render();
+        const winner = findWinner(board);
+        if (winner || board.every(Boolean)) {
+          finishRound(winner);
+          return;
+        }
+        status.textContent = "Computer is thinking…";
+        squares.forEach(square => square.disabled = true);
+        window.setTimeout(computerMove, 350);
+      }
+
+      function startNextRound() {
+        round += 1;
+        board = Array(9).fill("");
+        roundOver = false;
+        document.getElementById("next-game")?.replaceWith(document.getElementById("reset"));
+        squares.forEach(square => square.classList.remove("winner"));
+        status.textContent = "Your turn — choose a square for BYU (Y).";
+        render();
+      }
+
+      function newMatch() {
+        board = Array(9).fill("");
+        playerScore = 0;
+        computerScore = 0;
+        round = 1;
+        roundOver = false;
+        matchOver = false;
+        document.getElementById("next-game")?.replaceWith(document.getElementById("reset"));
+        squares.forEach(square => square.classList.remove("winner"));
+        status.textContent = "Your turn — choose a square for BYU (Y).";
+        render();
+      }
+
+      squares.forEach(square => square.addEventListener("click", playerMove));
+      document.getElementById("reset").addEventListener("click", newMatch);
+      render();
+    })();
+  </script>
+</body>
+</html>
